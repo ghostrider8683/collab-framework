@@ -1,0 +1,18 @@
+{
+  "type": "worker_result",
+  "result_id": "{{job_id}}-it{{iteration}}-r1",
+  "job_id": "{{job_id}}",
+  "iteration": {{iteration}},
+  "worker": "B",
+  "status": "success",
+  "summary": "本轮结果摘要",
+  "changes": ["修改的文件1", "修改的文件2"],
+  "tests": {
+    "test1": "passed",
+    "test2": "passed"
+  },
+  "artifacts": ["commit: abc123"],
+  "error_code": "",
+  "error_detail": "",
+  "written_at": "2026-04-03T15:30:00+08:00"
+}

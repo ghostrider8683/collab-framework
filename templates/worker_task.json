@@ -1,0 +1,18 @@
+{
+  "type": "worker_task",
+  "job_id": "{{job_id}}",
+  "iteration": {{iteration}},
+  "goal": "{{goal}}",
+  "context_summary": "{{context_summary}}",
+  "instructions": [
+    "步骤1",
+    "步骤2",
+    "步骤3"
+  ],
+  "constraints": {
+    "allowed_paths": ["{{workspace_root}}"],
+    "forbidden_topics": ["GUI美化", "架构重构"]
+  },
+  "reply_format": "worker_result_json_only",
+  "channel_announce": "forbidden"
+}

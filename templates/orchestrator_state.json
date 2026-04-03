@@ -1,0 +1,17 @@
+{
+  "job_id": "",
+  "state": "INIT",
+  "iteration": 0,
+  "max_loops": 12,
+  "same_error_limit": 3,
+  "no_progress_limit": 2,
+  "worker_timeout_seconds": 180,
+  "active_worker": null,
+  "seen_result_ids": [],
+  "last_error_code": "",
+  "same_error_count": 0,
+  "no_progress_count": 0,
+  "context_summary": "",
+  "last_result_summary": "",
+  "history": []
+}
