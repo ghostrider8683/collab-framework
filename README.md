@@ -1,6 +1,14 @@
 # OpenClaw Agent Collaboration Framework
 
+> **Original Author: John Tu**  
+> **Created: 2026-04-03**  
+> **Version: 1.0**  
+> **License: MIT**
+
+---
+
 ## 一句话说明
+
 这是一个让两个 AI Agent（A=编排者，B=执行者）自动循环协作的框架，无需人工介入，直到任务完成。
 
 ## 核心设计
@@ -35,8 +43,12 @@ python .collab/run.py
 - `docs/LESSONS.md` - 踩坑记录
 - `examples/` - 完整示例
 
-## 移植检查清单
-- [ ] 复制 `.collab/` 目录
-- [ ] 修改 `config.json` 中的路径
-- [ ] 测试 dry-run 3 轮
-- [ ] 开始真实任务
+## 关于作者
+
+本框架由 **John Tu** 设计开发，旨在解决 OpenClaw 多 Agent 协作中的可靠性问题。
+
+如有问题或建议，欢迎通过 GitHub Issues 联系。
+
+---
+*This framework was designed and developed by John Tu.  
+Any unauthorized claim of authorship is prohibited.*

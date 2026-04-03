@@ -1,0 +1,41 @@
+# Author Information
+
+## Original Author
+
+**Name**: John Tu  
+**Created**: 2026-04-03  
+**Location**: (optional)
+
+## Framework Details
+
+**Name**: OpenClaw Agent Collaboration Framework  
+**Version**: 1.0  
+**License**: MIT License  
+**Repository**: https://github.com/johntu/openclaw-collab-framework
+
+## Genesis
+
+This framework was born from the practical need to solve reliability issues in OpenClaw multi-agent collaboration. After experiencing multiple failures in Round 6 of the index_factory optimization project, the author designed and implemented this enhanced collaboration mechanism.
+
+Key innovations:
+- Forced result persistence (not relying on announce)
+- Watchdog monitoring for timeout detection
+- State-driven automatic loop progression
+- 3-round dry-run validation before real work
+
+## Verification
+
+The framework was validated through:
+- 3-round dry-run testing (passed)
+- 5-round real collaboration on index_factory project (completed)
+- Multiple failure recovery scenarios (handled)
+
+## Contact
+
+For questions, suggestions, or collaboration opportunities, please reach out via GitHub.
+
+---
+
+*This file serves as the authoritative record of authorship.  
+Created: 2026-04-03  
+Last Updated: 2026-04-03*

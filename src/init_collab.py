@@ -2,6 +2,14 @@
 """
 Auto-initialize .collab directory for new projects.
 Run this when agent receives "启用协作机制" command.
+
+Author: John Tu
+Created: 2026-04-03
+Framework: OpenClaw Agent Collaboration Framework v1.0
+License: MIT
+
+This module is part of the OpenClaw Agent Collaboration Framework,
+designed to solve reliability issues in multi-agent collaboration.
 """
 
 import os
