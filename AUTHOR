@@ -1,38 +1,47 @@
-# Author Information
+# Author Information / 作者信息
 
-## Original Author
+## Original Author / 原作者
 
 **Name**: John Tu  
 **Created**: 2026-04-03  
 **Location**: (optional)
 
-## Framework Details
+## Framework Details / 框架详情
 
 **Name**: OpenClaw Agent Collaboration Framework  
 **Version**: 1.0  
 **License**: MIT License  
-**Repository**: https://github.com/johntu/openclaw-collab-framework
+**Repository**: https://github.com/ghostrider8683/collab-framework
 
-## Genesis
+## Genesis / 诞生背景
 
 This framework was born from the practical need to solve reliability issues in OpenClaw multi-agent collaboration. After experiencing multiple failures in Round 6 of the index_factory optimization project, the author designed and implemented this enhanced collaboration mechanism.
 
-Key innovations:
-- Forced result persistence (not relying on announce)
-- Watchdog monitoring for timeout detection
-- State-driven automatic loop progression
-- 3-round dry-run validation before real work
+本框架源于解决 OpenClaw 多 Agent 协作可靠性问题的实际需求。在 index_factory 优化项目的 Round 6 多次失败后，作者设计并实现了这个增强协作机制。
 
-## Verification
+Key innovations / 核心创新:
+- Forced result persistence (not relying on announce) / 强制结果持久化（不依赖 announce）
+- Watchdog monitoring for timeout detection / Watchdog 监控超时检测
+- State-driven automatic loop progression / 状态驱动自动循环
+- 3-round dry-run validation before real work / 真实任务前 3 轮 dry-run 验证
+
+## Verification / 验证
 
 The framework was validated through:
 - 3-round dry-run testing (passed)
 - 5-round real collaboration on index_factory project (completed)
 - Multiple failure recovery scenarios (handled)
 
-## Contact
+框架通过以下验证：
+- 3 轮 dry-run 测试（通过）
+- index_factory 项目 5 轮真实协作（完成）
+- 多种失败恢复场景（已处理）
+
+## Contact / 联系
 
 For questions, suggestions, or collaboration opportunities, please reach out via GitHub.
+
+如有问题、建议或合作机会，请通过 GitHub 联系。
 
 ---
 
