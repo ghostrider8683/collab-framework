@@ -1,0 +1,72 @@
+# 动态协作框架配置
+# 支持多角色、动态模型选择、清晰会话标识
+
+{
+  "framework_version": "2.0",
+  "collaboration_mode": "dynamic", 
+  
+  "role_definitions": {
+    "orchestrator": {
+      "name": "编排者",
+      "description": "负责任务分解、分配、结果评估",
+      "default_model": "moonshot/kimi-k2.5",
+      "capabilities": ["planning", "evaluation", "coordination"]
+    },
+    "executor": {
+      "name": "执行者", 
+      "description": "负责代码实现、测试验证",
+      "default_model": "deepseek/deepseek-reasoner",
+      "capabilities": ["coding", "testing", "debugging"]
+    },
+    "reviewer": {
+      "name": "审查者",
+      "description": "负责代码审查、质量检查",
+      "default_model": "openai/gpt-4o",
+      "capabilities": ["review", "analysis", "suggestions"]
+    },
+    "architect": {
+      "name": "架构师",
+      "description": "负责架构设计、技术决策",
+      "default_model": "moonshot/kimi-k2.5",
+      "capabilities": ["design", "architecture", "decisions"]
+    }
+  },
+  
+  "available_models": [
+    {"id": "moonshot/kimi-k2.5", "name": "Kimi K2.5", "strengths": ["长文本", "中文", "推理"]},
+    {"id": "deepseek/deepseek-reasoner", "name": "DeepSeek R1", "strengths": ["代码", "数学", "推理"]},
+    {"id": "deepseek/deepseek-chat", "name": "DeepSeek V3", "strengths": ["通用", "快速"]},
+    {"id": "openai/gpt-4o", "name": "GPT-4o", "strengths": ["通用", "多模态"]},
+    {"id": "openai/gpt-4o-mini", "name": "GPT-4o Mini", "strengths": ["快速", "低成本"]}
+  ],
+  
+  "session_naming": {
+    "template": "{role}-{job_id}-R{round}",
+    "examples": {
+      "orchestrator": "orch-idxf-optimize-R3",
+      "executor": "exec-idxf-optimize-R3", 
+      "reviewer": "revw-idxf-optimize-R3"
+    }
+  },
+  
+  "workflow_templates": {
+    "code_optimization": {
+      "name": "代码优化流程",
+      "roles": ["orchestrator", "executor"],
+      "rounds": "auto",
+      "termination": "no_improvement_2_rounds"
+    },
+    "code_review": {
+      "name": "代码审查流程", 
+      "roles": ["orchestrator", "executor", "reviewer"],
+      "rounds": "fixed:3",
+      "termination": "all_pass"
+    },
+    "architecture_design": {
+      "name": "架构设计流程",
+      "roles": ["architect", "orchestrator", "executor"],
+      "rounds": "auto",
+      "termination": "design_complete"
+    }
+  }
+}

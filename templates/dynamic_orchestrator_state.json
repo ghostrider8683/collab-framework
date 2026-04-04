@@ -1,0 +1,50 @@
+{
+  "type": "dynamic_orchestrator_state",
+  "framework_version": "2.0",
+  
+  "job_id": "",
+  "job_name": "",
+  "workflow_template": "",
+  
+  "state": "INIT",
+  "iteration": 0,
+  "max_loops": 12,
+  "same_error_limit": 3,
+  "no_progress_limit": 2,
+  
+  "roles": {
+    "orchestrator": {
+      "role_id": "orchestrator",
+      "role_name": "编排者",
+      "model": "",
+      "agent_id": "",
+      "session_key": ""
+    },
+    "workers": [
+      {
+        "worker_id": "",
+        "role_id": "",
+        "role_name": "",
+        "model": "",
+        "round": 0,
+        "status": "idle",
+        "session_key": "",
+        "started_at": "",
+        "completed_at": ""
+      }
+    ]
+  },
+  
+  "active_worker": null,
+  "seen_result_ids": [],
+  "last_error_code": "",
+  "same_error_count": 0,
+  "no_progress_count": 0,
+  
+  "context_summary": "",
+  "last_result_summary": "",
+  "history": [],
+  
+  "created_at": "",
+  "updated_at": ""
+}

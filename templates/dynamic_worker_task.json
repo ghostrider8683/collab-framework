@@ -1,0 +1,46 @@
+{
+  "type": "dynamic_worker_task",
+  "framework_version": "2.0",
+  
+  "job_id": "",
+  "job_name": "",
+  "round": 0,
+  "total_rounds": 0,
+  
+  "worker": {
+    "worker_id": "",
+    "role_id": "",
+    "role_name": "",
+    "model": ""
+  },
+  
+  "assignment": {
+    "goal": "",
+    "context_summary": "",
+    "instructions": [],
+    "deliverables": [],
+    "constraints": {
+      "allowed_paths": [],
+      "forbidden_topics": [],
+      "max_time_minutes": 30
+    }
+  },
+  
+  "collaboration_context": {
+    "previous_workers": [],
+    "next_expected": "",
+    "handoff_notes": ""
+  },
+  
+  "output": {
+    "result_file": "",
+    "format": "worker_result_json_only",
+    "required_fields": ["status", "summary", "changes", "tests"]
+  },
+  
+  "protocol": {
+    "channel_announce": "forbidden",
+    "direct_reply_to": "orchestrator_only",
+    "progress_updates": "file_based"
+  }
+}
