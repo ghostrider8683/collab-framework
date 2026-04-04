@@ -4,254 +4,167 @@
 
 [![Version](https://img.shields.io/badge/Version-2.0-blue.svg)](https://github.com/ghostrider8683/collab-framework)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://python.org)
 
-## Executive Summary
-
-Dynamic Collaboration Framework (DCF) v2.0 is an enterprise-grade multi-agent orchestration system designed to automate complex software engineering workflows through adaptive role allocation, intelligent model selection, and state-driven execution patterns.
-
-Built on top of OpenClaw's agent runtime, DCF v2.0 introduces **dynamic role topology**, **context-aware model routing**, and **deterministic state persistence** to enable reliable, scalable, and observable AI-driven software development.
-
-## Key Innovations
-
-### 1. Dynamic Role Topology
-
-Traditional multi-agent systems rely on static role assignments (e.g., fixed "Manager" and "Worker"). DCF v2.0 introduces **dynamic role instantiation**:
-
-| Role | Responsibility | Optimal Model | Activation Pattern |
-|------|---------------|---------------|-------------------|
-| **Orchestrator** | Strategic planning, task decomposition, quality gatekeeping | Kimi K2.5 | Initiates workflow, evaluates outcomes |
-| **Executor** | Implementation, testing, optimization | DeepSeek R1 | Handles technical execution |
-| **Reviewer** | Code quality audit, security analysis, best practices | GPT-4o | Validates deliverables |
-| **Architect** | System design, technical decision-making | Kimi K2.5 | High-level structural guidance |
-
-Roles are instantiated on-demand based on workflow requirements, enabling **elastic team composition**.
-
-### 2. Context-Aware Model Routing
-
-DCF v2.0 implements an **intelligent model selection layer** that matches task characteristics to model capabilities:
-
-```yaml
-Model Selection Matrix:
-  reasoning_intensive:
-    primary: deepseek/deepseek-reasoner
-    fallback: moonshot/kimi-k2.5
-  
-  long_context_analysis:
-    primary: moonshot/kimi-k2.5
-    fallback: openai/gpt-4o
-  
-  code_generation:
-    primary: deepseek/deepseek-reasoner
-    fallback: deepseek/deepseek-chat
-  
-  quality_assurance:
-    primary: openai/gpt-4o
-    fallback: moonshot/kimi-k2.5
-```
-
-### 3. Deterministic State Persistence
-
-Unlike session-based agent systems that lose state on interruption, DCF v2.0 implements **event-sourced state management**:
-
-```
-State Machine:
-  INIT → READY → DISPATCHING → EXECUTING → EVALUATING
-                              ↓
-                    [RESULT_PERSISTED]
-                              ↓
-              ┌───────────────┼───────────────┐
-              ↓               ↓               ↓
-          COMPLETED      RETRYING         FAILED
-```
-
-Every state transition is persisted to disk, enabling **fault-tolerant recovery** and **audit trail generation**.
-
-### 4. Observable Execution Traces
-
-DCF v2.0 generates **structured execution artifacts** for every collaboration:
-
-```
-.collab/
-├── orchestrator_state.json          # Current system state
-├── results/
-│   └── {job_id}-R{round}-{role}.json  # Role-specific deliverables
-└── logs/
-    └── execution_trace.{timestamp}.log  # Full execution history
-```
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                     User Interface Layer                     │
-│              (Feishu / Slack / Discord / CLI)               │
-└──────────────────────┬──────────────────────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────────────────────┐
-│                   Orchestrator Runtime                       │
-│  ┌─────────────┐  ┌──────────────┐  ┌─────────────────┐    │
-│  │   State     │  │   Decision   │  │   Dispatcher    │    │
-│  │   Engine    │◄─┤   Engine     │◄─┤                 │    │
-│  └─────────────┘  └──────────────┘  └─────────────────┘    │
-└──────────────────────┬──────────────────────────────────────┘
-                       │ sessions_spawn
-                       ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    Worker Runtime(s)                         │
-│  ┌────────────┐  ┌────────────┐  ┌────────────┐            │
-│  │  Executor  │  │  Reviewer  │  │  Architect │            │
-│  │  (DeepSeek)│  │  (GPT-4o)  │  │  (Kimi)    │            │
-│  └────────────┘  └────────────┘  └────────────┘            │
-└─────────────────────────────────────────────────────────────┘
-```
-
-## Workflow Templates
-
-### Performance Optimization Pipeline
-```yaml
-name: performance_optimization
-roles: [orchestrator, executor]
-termination_condition: no_improvement_2_rounds
-metrics:
-  - query_latency
-  - memory_usage
-  - throughput
-```
-
-### Feature Development Pipeline
-```yaml
-name: feature_development
-roles: [orchestrator, executor, reviewer]
-termination_condition: feature_complete_and_reviewed
-gates:
-  - unit_tests_pass
-  - code_review_approved
-  - integration_verified
-```
-
-### Architecture Design Pipeline
-```yaml
-name: architecture_design
-roles: [architect, orchestrator, executor]
-termination_condition: design_complete
-deliverables:
-  - architecture_document
-  - prototype_implementation
-  - risk_assessment
-```
-
-## Session Naming Convention
-
-DCF v2.0 enforces **semantic session identifiers** for observability:
-
-```
-{role_abbreviation}-{project}-{timestamp}-R{round}
-
-Examples:
-  orch-idxf-20240404-121530-R3   # Orchestrator, Round 3
-  exec-idxf-20240404-121530-R3   # Executor, Round 3
-  revw-idxf-20240404-121530-R2   # Reviewer, Round 2
-```
-
-## Quick Start
-
-### 1. Initialize Collaboration
-
-```powershell
-.\scripts\init_collab.ps1 -Workflow performance_optimization
-```
-
-### 2. Configure Roles
-
-Interactive model selection for each role:
-```
-[Orchestrator] Select model:
-  1. Kimi K2.5 [推荐] - 长文本, 中文, 推理
-  2. DeepSeek R1 - 代码, 数学, 推理
-  3. GPT-4o - 通用, 多模态
-```
-
-### 3. Launch
-
-```
-User: 启动协作 idxf-20240404-121530
-
-Orchestrator: 
-  ✓ Job initialized
-  ✓ Round 1 dispatched to executor (DeepSeek R1)
-  ✓ Session: exec-idxf-20240404-121530-R1
-```
-
-## Performance Benchmarks
-
-Based on 9-round optimization of production codebase:
-
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| Query Latency | 150ms | 15ms | **10x** |
-| UI Refresh Rate | 10s | 60s | **83%** ↓ |
-| Connection Overhead | 5ms | 1ms | **80%** ↓ |
-| Transaction Batch | Single | Batched | **50%** ↓ |
-
-## Protocol Specification
-
-### Orchestrator → Worker
-
-```json
-{
-  "type": "worker_task",
-  "framework_version": "2.0",
-  "job_id": "idxf-20240404-001",
-  "round": 1,
-  "worker": {
-    "role_id": "executor",
-    "model": "deepseek/deepseek-reasoner"
-  },
-  "assignment": {
-    "goal": "Optimize database query performance",
-    "constraints": {
-      "max_time_minutes": 30,
-      "forbidden_topics": ["GUI changes", "API breakage"]
-    }
-  },
-  "protocol": {
-    "result_persistence": "mandatory",
-    "channel_announce": "forbidden"
-  }
-}
-```
-
-### Worker → Orchestrator
-
-```json
-{
-  "type": "worker_result",
-  "job_id": "idxf-20240404-001",
-  "round": 1,
-  "status": "success",
-  "deliverables": {
-    "changes": ["core/pipeline_controller.py", "db/schema.py"],
-    "tests": {"unit": "passed", "integration": "passed"},
-    "metrics": {"latency_improvement": "10x"}
-  },
-  "written_at": "2026-04-04T15:30:00+08:00"
-}
-```
-
-## Enterprise Features
-
-- **Audit Trail**: Complete execution history for compliance
-- **Fault Tolerance**: Automatic retry with exponential backoff
-- **Model Fallback**: Graceful degradation on API failures
-- **Resource Quotas**: Per-job time and token limits
-- **Observability**: Structured logging and metrics export
-
-## License
-
-MIT License - See [LICENSE](LICENSE) for details.
+[English](#english) | [中文](#中文)
 
 ---
 
-**Built for engineers who demand reliability, observability, and performance from their AI collaboration systems.**
+<a name="english"></a>
+## English
+
+### Overview
+
+Dynamic Collaboration Framework (DCF) v2.0 is an enterprise-grade multi-agent orchestration system that automates complex software engineering workflows through adaptive role allocation, intelligent model selection, and state-driven execution patterns.
+
+Built on OpenClaw's agent runtime, DCF v2.0 enables teams to leverage multiple AI models in coordinated workflows, with each agent specializing in specific aspects of the software development lifecycle.
+
+### Core Capabilities
+
+#### 1. Dynamic Role Topology
+
+Unlike static multi-agent systems with fixed roles, DCF v2.0 instantiates roles on-demand:
+
+| Role | Responsibility | Optimal Model |
+|------|---------------|---------------|
+| **Orchestrator** | Strategic planning, task decomposition, quality evaluation | Kimi K2.5 |
+| **Executor** | Implementation, testing, optimization | DeepSeek R1 |
+| **Reviewer** | Code quality audit, security analysis | GPT-4o |
+| **Architect** | System design, technical decision-making | Kimi K2.5 |
+
+#### 2. Intelligent Model Routing
+
+Matches task characteristics to model capabilities:
+
+- **Reasoning-intensive tasks** → DeepSeek R1
+- **Long-context analysis** → Kimi K2.5  
+- **Code generation** → DeepSeek R1 / DeepSeek V3
+- **Quality assurance** → GPT-4o
+
+#### 3. Deterministic State Management
+
+Event-sourced state persistence ensures fault tolerance and auditability:
+
+```
+INIT → READY → DISPATCHING → EXECUTING → EVALUATING → [COMPLETED/RETRY/FAILED]
+```
+
+Every state transition is persisted to disk, enabling recovery from interruptions.
+
+#### 4. Observable Execution
+
+Structured artifacts for every collaboration:
+
+```
+.collab/
+├── orchestrator_state.json
+├── results/{job_id}-R{round}-{role}.json
+└── logs/execution_trace.{timestamp}.log
+```
+
+### Session Naming Convention
+
+Semantic identifiers for observability:
+
+```
+{role}-{project}-{timestamp}-R{round}
+
+Example: orch-idxf-20240404-121530-R3
+```
+
+### Quick Start
+
+```powershell
+# Initialize collaboration
+.\scripts\init_collab.ps1 -Workflow performance_optimization
+
+# Launch (in chat interface)
+启动协作 {job_id}
+```
+
+### Protocol
+
+See [AGENT_PROTOCOL.md](AGENT_PROTOCOL.md) for detailed message schemas.
+
+---
+
+<a name="中文"></a>
+## 中文
+
+### 概述
+
+Dynamic Collaboration Framework (DCF) v2.0 是一个企业级多智能体编排系统，通过自适应角色分配、智能模型选择和状态驱动执行模式，自动化复杂的软件工程工作流。
+
+基于 OpenClaw 智能体运行时构建，DCF v2.0 使团队能够在协调工作流中利用多个 AI 模型，每个智能体专注于软件开发生命周期的特定方面。
+
+### 核心能力
+
+#### 1. 动态角色拓扑
+
+与具有固定角色的静态多智能体系统不同，DCF v2.0 按需实例化角色：
+
+| 角色 | 职责 | 最优模型 |
+|------|------|----------|
+| **编排者 (Orchestrator)** | 战略规划、任务分解、质量评估 | Kimi K2.5 |
+| **执行者 (Executor)** | 实现、测试、优化 | DeepSeek R1 |
+| **审查者 (Reviewer)** | 代码质量审计、安全分析 | GPT-4o |
+| **架构师 (Architect)** | 系统设计、技术决策 | Kimi K2.5 |
+
+#### 2. 智能模型路由
+
+将任务特征与模型能力相匹配：
+
+- **推理密集型任务** → DeepSeek R1
+- **长上下文分析** → Kimi K2.5
+- **代码生成** → DeepSeek R1 / DeepSeek V3
+- **质量保证** → GPT-4o
+
+#### 3. 确定性状态管理
+
+事件溯源状态持久化确保容错性和可审计性：
+
+```
+初始化 → 就绪 → 分配中 → 执行中 → 评估中 → [完成/重试/失败]
+```
+
+每个状态转换都持久化到磁盘，支持从中断中恢复。
+
+#### 4. 可观察执行
+
+每次协作的结构化产物：
+
+```
+.collab/
+├── orchestrator_state.json          # 当前系统状态
+├── results/{job_id}-R{round}-{role}.json  # 角色特定交付物
+└── logs/execution_trace.{timestamp}.log   # 完整执行历史
+```
+
+### 会话命名规范
+
+用于可观察性的语义标识符：
+
+```
+{角色}-{项目}-{时间戳}-R{轮数}
+
+示例: orch-idxf-20240404-121530-R3
+```
+
+### 快速开始
+
+```powershell
+# 初始化协作
+.\scripts\init_collab.ps1 -Workflow performance_optimization
+
+# 启动（在聊天界面中）
+启动协作 {job_id}
+```
+
+### 协议规范
+
+详细的 JSON 消息格式参见 [AGENT_PROTOCOL.md](AGENT_PROTOCOL.md)。
+
+---
+
+## License
+
+MIT License
